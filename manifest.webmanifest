@@ -1,0 +1,9 @@
+{
+  "name": "Randinu Payroll POS V5.0",
+  "short_name": "Randinu Payroll",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f2f7f3",
+  "theme_color": "#174b35",
+  "description": "Randinu Payroll POS V5.0 \u2013 employee payroll, history, reports and local backup"
+}

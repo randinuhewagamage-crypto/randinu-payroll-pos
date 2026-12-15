@@ -1,0 +1,9 @@
+RANDINU PAYROLL POS V5.1 CLOUD SYNC
+
+මෙම App එක Cloudflare PAGES ලෙස Deploy කරන්න. Static assets පමණක් ඇති Worker එකට Variables/Bindings එකතු කළ නොහැක.
+Cloudflare Dashboard > Workers & Pages > Create application > Pages > Upload assets භාවිත කරන්න.
+
+Supabase SQL Editor තුළ SUPABASE_CLOUD_SETUP.sql ගොනුවේ SQL එක Run කරන්න.
+ඉන්පසු App එකේ Backup / Settings > Cloud Sync – Supabase වෙත ගොස් Project URL, sb_publishable_ key, Supabase Auth email/password ඇතුළත් කර Connect / Sign in ඔබන්න.
+Cloud Sync සාර්ථක බව තහවුරු කර දෙවන උපකරණයකින් එකම Supabase Auth ගිණුමෙන් පරීක්ෂා කරන්න.
+service_role/secret key භාවිත නොකරන්න. JSON Backup තබාගන්න.
