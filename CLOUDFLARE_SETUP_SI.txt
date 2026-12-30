@@ -1,0 +1,36 @@
+RANDINU PAYROLL POS V5.2 — සිංහල සැකසුම් මාර්ගෝපදේශය
+
+1. GitHub
+- ඔබගේ randinu-payroll-pos Repository එකේ පැරණි ගොනු මකා නොදමන්න.
+- V5.2 ZIP එක unzip කර index.html, worker/worker.js, supabase/schema.sql සහ මෙම උපදෙස් ගොනුව එක් කරන්න.
+- Worker script එක Cloudflare වෙත deploy කිරීමට worker/worker.js භාවිත කරන්න.
+
+2. Supabase (Randinu-Payroll-POS project එක පමණක්)
+- SQL Editor විවෘත කර supabase/schema.sql හි සම්පූර්ණ SQL එක run කරන්න.
+- වෙනත් Randinu-Food-ERP project එකට මෙය run නොකරන්න.
+
+3. Cloudflare Worker
+- Worker එකට Static Assets ලෙස index.html ලබාදෙන්න (ASSETS binding නම ASSETS).
+- worker/worker.js Worker code ලෙස deploy කරන්න.
+- Environment variables / secrets සකසන්න:
+  SUPABASE_URL = ඔබගේ Randinu-Payroll-POS project URL
+  SUPABASE_SERVICE_ROLE_KEY = Supabase service_role secret (Cloudflare secret ලෙස පමණක්; GitHub හෝ HTML තුළ කිසිවිටෙක නොදමන්න)
+  SESSION_SECRET = දිගු, අහඹු, රහස් අගයක්
+  BOOTSTRAP_SECRET = දිගු, අහඹු, රහස් අගයක්
+- Worker එකට static assets binding එක ASSETS ලෙස සම්බන්ධ කරන්න.
+- API routes /api/* Worker එකට යොමු විය යුතුය.
+
+4. පළමු Owner ගිණුම
+- වෙබ් අඩවිය විවෘත කළ විට පළමු Owner setup කොටස පෙන්වයි.
+- Cloudflare BOOTSTRAP_SECRET එක ඇතුළත් කර Owner username සහ අකුරු 10කට නොඅඩු password එකක් සාදන්න.
+- Setup එක සාර්ථක වූ පසු Login කරන්න.
+
+5. සේවකයන්
+- Owner විසින් නම, username, password සහ අංශය දමා සේවක ගිණුමක් සාදයි.
+- සේවකයා එම website link එකෙන්ම පිවිසෙයි.
+- සේවකයාට තමන්ගේ දත්ත පමණක් ලැබේ. සේවකයාට add/update/delete API අවසර නැත.
+
+ආරක්ෂාව
+- SUPABASE_SERVICE_ROLE_KEY කිසිවිටෙක browser code, GitHub repository, screenshot හෝ chat තුළ දමන්න එපා.
+- GitHub repository එක public නම් service key/secret කිසිවිටෙක commit නොකරන්න.
+- මෙම build එක live account එකට සම්බන්ධ කර පරීක්ෂා කර නැත. Deploy කිරීමට පෙර Cloudflare Worker route සහ ASSETS binding නිවැරදිව සකසන්න.
